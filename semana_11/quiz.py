@@ -5,6 +5,6 @@ for nombre, nota in notas:
     contador[clave] = contador.get(clave, 0) + 1
 print(contador)
 
-registro = ("Ana", 80)
+registro = ["Ana", 80]
 registro[1] = 90
 print(registro)
