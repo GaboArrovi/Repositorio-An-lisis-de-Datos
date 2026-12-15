@@ -68,7 +68,8 @@ def preparar_datos():
      datos = cargar_datos(RUTA)
      if datos is None:
           return None
-     return agregar_saldo(datos)
+     else:
+          return agregar_saldo(datos)
 
 if __name__ == "__main__":
      print(preparar_datos().head())

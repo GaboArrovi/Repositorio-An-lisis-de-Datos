@@ -39,6 +39,7 @@ from datos import preparar_datos
 
 from analisis import filtrar_periodo, resumen
 
+from graficos import graficar_tendencia
 
 df = preparar_datos()
 if df is None:

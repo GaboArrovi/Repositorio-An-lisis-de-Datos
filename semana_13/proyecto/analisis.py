@@ -46,32 +46,38 @@ Compruebe: python verificar.py analisis
 
 def filtrar_periodo(df, inicio, fin):
      filtro = (df["Año"] >= inicio) & (df["Año"] <= fin)
-     return df[filtro]   
-
-def anios_saldo_menor(df, limite):
-     filtro = df["Saldo"] < limite
      return df[filtro]
 
 def resumen(df):
      return {
           "anios" : len(df),
-          "total_nacimientos" : int(df["Nacimientos"].sum()),
-          "total_defunciones" : int(df["Defunciones"].sum()),
-          "promedio_nacimientos" : float(df["Nacimientos"].mean())
+          "total_nacimientos" : int(df["Nacimientos"].sum())
      }
 
+def anios_saldo_menor(df, limite):
+     filtro = df["Saldo"] < limite
+     seleccion = ["Año", "Saldo"]
+     return df[filtro][seleccion]
+
+def anios_record(df, columna):
+     maximo = df[columna].max() #Valor máximo de la columna
+     fila_max = df[df[columna] == maximo] #Filas donde la columna es igual al máximo
+     anio = int(fila_max["Año"].values[0]) #Obtener el año de la fila máxima
+     valor = int(maximo) #Convertir el valor máximo a entero
+     return (anio, valor)
+
 def anio_mayor(df, columna):
-     max_fila = df.loc[df[columna].idxmax()]
-     return (int(max_fila["Año"]), int(max_fila[columna]))
+     maximo = df[columna].max()
+     fila_max = df[df[columna] == maximo]
+     anio = int(fila_max["Año"]).values[0]
+     valor = int(maximo)
+     return (anio, valor)
 
-
-     if __name__ == "__main__": # Importar la función preparar_datos() de datos.py y usarla para obtener la tabla
+if __name__ == "__main__":
      from datos import preparar_datos
      
-     tabla = preparar_datos() #Invoco a la función preparar_datos() de datos.py
-     print(filtrar_periodo(tabla, 1950, 1955)) #Muestro el resultado de filtrar_periodo
-     print(filtrar_periodo(tabla, 2000, 2010)) #Muestro el resultado de filtrar_periodo
-     print(resumen(tabla)) #Muestro el resultado de resumen
-     #print(tabla.tail())
-     
-        # Aquí puede llamar a las funciones definidas y mostrar sus resultados
+     tabla = preparar_datos() 
+     print(filtrar_periodo(tabla, 1950, 1955)) 
+     print(filtrar_periodo(tabla, 2000, 2010))
+     print(resumen(tabla))
+#print(tabla.tail())
