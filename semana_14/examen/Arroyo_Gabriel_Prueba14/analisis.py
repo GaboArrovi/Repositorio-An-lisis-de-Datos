@@ -44,7 +44,7 @@ Revise:    python comprobar.py
 
 # Escriba TODO su código debajo de esta línea
 def filtrar_periodo(datos, inicio, fin):
-     filtro = (datos["Año"] >= inicio) & (datos["Año"] <= fin)
+     filtro = (datos["Año"] >= inicio) & (datos["Año"] < fin)
      return datos[filtro]
 
 def resumen(datos):
@@ -90,7 +90,7 @@ if __name__ == "__main__":
 
      tabla = preparar_datos()
      if tabla is not None:
-          print("Filtro 2019-2020:\n", filtrar_periodo(tabla, 2019, 2020).head())
+          print("Filtro 2024-2025:\n", filtrar_periodo(tabla, 2024, 2025).head())
           print("Resumen general:", resumen(tabla))
-          print("Planta récord 2019:", planta_record(tabla, 2019))
+          print("Planta récord 2024:", planta_record(tabla, 2024))
           print("Año inexistente:", planta_record(tabla, 1990))

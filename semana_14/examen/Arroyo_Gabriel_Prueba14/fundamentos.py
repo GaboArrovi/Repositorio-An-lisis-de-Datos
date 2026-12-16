@@ -74,6 +74,6 @@ def periodo_dominante(registros):
      return conteo          
 
 if __name__ == "__main__":
-     print(a_gwh(6895735))
+     print(a_gwh(6895735 ))
      print(pedir_anio(2019, 2025))
-     print(periodo_dominante([{"punta": 15, "valle": 80, "noche": 45}]))
+     print(periodo_dominante([{"punta": 1, "valle": 2, "noche": 2}]))
